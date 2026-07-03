@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ТЯП-ЛЯП — варианты сайта</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{--ink:#141210;--paper:#f3f1ec;--line:rgba(20,18,16,.16);--mute:#8a8377;--e:cubic-bezier(.22,1,.36,1)}
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:"Onest",system-ui,Arial,sans-serif;background:var(--paper);color:var(--ink);-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1440px;margin:0 auto;padding:0 clamp(20px,5vw,56px)}
+
+  header{padding:clamp(40px,7vh,80px) 0 clamp(24px,4vh,40px);border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--paper);z-index:5}
+  .htop{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:16px}
+  h1{font-size:clamp(30px,5vw,68px);font-weight:700;letter-spacing:-.035em;line-height:.95;text-transform:uppercase}
+  .sub{margin-top:10px;font-size:14px;color:var(--mute);max-width:60ch;line-height:1.5}
+  .count{font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.06em}
+  .count b{font-size:20px}
+
+  .grid{display:grid;grid-template-columns:1fr;gap:clamp(24px,3vw,44px);padding:clamp(34px,5vh,64px) 0}
+  @media(min-width:680px){.grid{grid-template-columns:1fr 1fr}}
+  @media(min-width:1100px){.grid{grid-template-columns:1fr 1fr 1fr}}
+
+  .card{position:relative;border:1px solid var(--line);background:#fff;transition:transform .3s var(--e),box-shadow .3s var(--e)}
+  .card:hover{transform:translateY(-4px);box-shadow:0 22px 50px -28px rgba(0,0,0,.4)}
+  .card.sel{outline:3px solid var(--ink);outline-offset:-1px}
+  .frame{position:relative;aspect-ratio:1440/900;overflow:hidden;background:#e9e6e0;border-bottom:1px solid var(--line)}
+  .frame iframe{position:absolute;top:0;left:0;width:1440px;height:900px;border:0;transform-origin:top left;pointer-events:none}
+  .frame .open{position:absolute;inset:0;z-index:2}
+  .num{position:absolute;top:12px;left:14px;z-index:3;font-size:12px;font-weight:700;color:#fff;mix-blend-mode:difference;letter-spacing:.04em}
+  .meta{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:18px 20px 20px}
+  .meta h2{font-size:19px;font-weight:700;letter-spacing:-.01em}
+  .meta p{margin-top:6px;font-size:13px;line-height:1.45;color:var(--mute);max-width:34ch}
+  .acts{display:flex;flex-direction:column;gap:8px;flex:none;align-items:flex-end}
+  .acts a{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;border-bottom:1px solid var(--ink);padding-bottom:2px;white-space:nowrap}
+  .pick{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;cursor:pointer;border:1px solid var(--line);
+    border-radius:100px;padding:8px 14px;background:transparent;transition:.2s var(--e);user-select:none}
+  .card.sel .pick{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+  footer{padding:30px 0 60px;border-top:1px solid var(--line);font-size:13px;color:var(--mute);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap htop">
+    <div>
+      <h1>ТЯП-ЛЯП — варианты сайта</h1>
+      <div class="sub">Живые превью направлений. Кликни по превью — откроется в полный размер. Жми «Выбрать», чтобы отметить варианты для заказчика.</div>
+    </div>
+    <div class="count">Отмечено: <b id="cnt">0</b></div>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="grid" id="grid">
+    <!-- cards injected -->
+  </div>
+</div>
+
+<footer class="wrap">
+  <span>ТЯП-ЛЯП · борд вариантов</span>
+</footer>
+
+<script>
+  var variants=[
+    {f:"index.html",            n:"Иммерсив + слайдер",   d:"Полноэкранный фото-герой, горизонтальный слайдер объектов, крупный капс, плавный скролл. Текущая база."},
+    {f:"index-imagefirst.html", n:"Image-first поток",    d:"Сайт = череда крупных кадров на весь экран, подписи в углах. Минимум текста, ведёт фотография."},
+    {f:"index-refined.html",    n:"Лёгкая типографика",   d:"Герой-заявление, полноширинные фото-кейсы, столпы и материалы. Нижний регистр, спокойно, дорого."},
+    {f:"index-stacked.html",    n:"Полноэкранные слайды", d:"Объекты слипаются друг на друга при скролле (sticky-stack), меню на весь экран. Кинематографично."},
+    {f:"index-leineperin.html", n:"Постер (Leineperin)",  d:"Чистый редакторский лист: большой заголовок, мета-строки, фото с knockout-числом. Швейцарский."},
+    {f:"index-makevibe.html",   n:"Двухпанель (makevibe)",d:"Фикс. левая колонка + скролл справа, всё капсом, синий акцент. Первый референс из чата."}
+  ];
+  var grid=document.getElementById('grid'), cnt=document.getElementById('cnt');
+  variants.forEach(function(v,i){
+    var c=document.createElement('div'); c.className='card';
+    c.innerHTML='<div class="frame"><span class="num">'+('0'+(i+1)).slice(-2)+'</span>'+
+      '<iframe loading="lazy" scrolling="no" src="'+v.f+'"></iframe>'+
+      '<a class="open" href="'+v.f+'" target="_blank" rel="noopener" title="Открыть в полный размер"></a></div>'+
+      '<div class="meta"><div><h2>'+v.n+'</h2><p>'+v.d+'</p></div>'+
+      '<div class="acts"><a href="'+v.f+'" target="_blank" rel="noopener">Открыть ↗</a>'+
+      '<button class="pick" type="button">Выбрать</button></div></div>';
+    grid.appendChild(c);
+    var fr=c.querySelector('.frame'), ifr=c.querySelector('iframe');
+    function fit(){ ifr.style.transform='scale('+(fr.clientWidth/1440)+')'; }
+    ifr.addEventListener('load',fit); fit(); addEventListener('resize',fit);
+    c.querySelector('.pick').addEventListener('click',function(){ c.classList.toggle('sel'); update(); });
+  });
+  function update(){ cnt.textContent=document.querySelectorAll('.card.sel').length; }
+</script>
+</body>
+</html>

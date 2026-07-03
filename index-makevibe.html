@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="ru" class="no-js">
+<head>
+<script>document.documentElement.classList.replace('no-js','js')</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ТЯП-ЛЯП — дизайнерский ремонт квартир</title>
+<meta name="description" content="Дизайнерский ремонт и флиппинг квартир без большого бюджета. Красиво ≠ дорого: решает дизайн, свет и хорошая сантехника.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='1.4' y='1.4' width='21.2' height='21.2' fill='none' stroke='%231a1a1a' stroke-width='2'/%3E%3Cpath d='M6 17 L12 7 L18 17' fill='none' stroke='%231a1a1a' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:title" content="ТЯП-ЛЯП — дизайнерский ремонт квартир">
+<meta property="og:description" content="Красиво ≠ дорого. Дизайнерский ремонт квартир без большого бюджета. Москва · под ключ.">
+<meta name="theme-color" content="#ffffff">
+<meta name="robots" content="index,follow">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"HomeAndConstructionBusiness","name":"ТЯП-ЛЯП","description":"Дизайнерский ремонт и флиппинг квартир без большого бюджета.","areaServed":"Москва и область","slogan":"Красиво ≠ дорого","email":"hello@tyap-lyap.ru","priceRange":"₽₽","knowsAbout":["дизайнерский ремонт","ремонт квартир под ключ","флиппинг","освещение интерьера"]}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+  /* ===== Шрифт референса: TT Interphases (локально) ===== */
+  @font-face{font-family:"TT Interphases";src:url("fonts/TT-Interphases-Regular.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+  @font-face{font-family:"TT Interphases";src:url("fonts/TT-Interphases-DemiBold.woff2") format("woff2");font-weight:600;font-style:normal;font-display:swap}
+
+  :root{
+    --blue:#1a1a1a;   /* тёмно-серый, почти чёрный — основной цвет вместо синего */
+    --ink:#1a1a1a;
+    --paper:#fff;
+    --line:rgba(0,0,0,.18);
+    --gap:clamp(14px,1.85vw,20px);
+    --ease:cubic-bezier(.22,1,.36,1);
+    --display:"Onest","TT Interphases",system-ui,Arial,sans-serif;  /* тяжёлый гротеск для крупных заголовков */
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+  body{font-family:"TT Interphases","Onest",system-ui,Arial,sans-serif;background:var(--paper);color:var(--ink);
+    font-size:15px;line-height:1.25;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  a{color:var(--blue);text-decoration:none}
+  a:focus-visible,button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+  img{display:block;width:100%;height:auto;background:#e9e6e0}
+  ::selection{background:var(--blue);color:#fff}
+  /* плёночное зерно/текстура (как retro / Leineperin) */
+  body::after{content:"";position:fixed;inset:0;z-index:70;pointer-events:none;opacity:.5;mix-blend-mode:overlay;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='150'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");background-size:150px 150px}
+  .skip{position:absolute;left:-9999px;top:8px;z-index:200;background:var(--ink);color:#fff;
+    padding:10px 16px;font-size:13px;text-transform:uppercase}
+  .skip:focus{left:8px}
+
+  /* ===== SHELL: фикс. левая + скролл правая ===== */
+  .shell{max-width:1124px;margin:0 auto;padding:var(--gap);
+    display:grid;grid-template-columns:320px 1fr;gap:var(--gap);align-items:start}
+  .left{position:sticky;top:var(--gap);height:calc(100vh - 2*var(--gap));
+    display:flex;flex-direction:column;background:var(--paper)}
+  .right{min-width:0}
+
+  /* ---- LEFT ---- */
+  .logo{display:block;color:var(--blue);font-family:var(--display);font-weight:800;text-transform:uppercase;white-space:nowrap;
+    font-size:clamp(30px,3.6vw,56px);line-height:1;letter-spacing:-.03em;margin-bottom:34px}
+  .menu{list-style:none;margin-bottom:30px}
+  .menu li{margin-bottom:clamp(10px,1vw,16px)}
+  .menu a{display:inline-block;color:var(--blue);font-weight:600;text-transform:uppercase;
+    font-size:clamp(17px,1.5vw,21px);line-height:1.19;letter-spacing:.01em;transition:opacity .2s}
+  .menu a:hover{opacity:.55}
+  .left-bottom{margin-top:auto;color:var(--blue);font-weight:600;text-transform:uppercase;
+    font-size:clamp(15px,1.45vw,21px);line-height:1.18;letter-spacing:.01em}
+  .left-bottom .slogan{margin-bottom:18px;max-width:24ch}
+  .left-bottom .geo{}
+
+  /* ---- RIGHT ---- */
+  .right > *{margin-bottom:clamp(34px,4.4vw,56px)}
+  .right > *:last-child{margin-bottom:0}
+  h2{color:var(--ink);font-family:var(--display);font-weight:800;text-transform:uppercase;
+    font-size:clamp(28px,4vw,52px);line-height:.9;letter-spacing:-.03em;margin-bottom:clamp(18px,2vw,28px);max-width:22ch}
+  .kick{font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:#8a8a8a;
+    margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:10px}
+  .kick i{font-style:normal;color:var(--ink)}
+  /* большой номер-разделитель на стыке блоков */
+  .bignum{font-family:var(--display);font-weight:900;line-height:.76;letter-spacing:-.05em;
+    font-size:clamp(70px,13vw,160px);color:#cbc7bf;margin:-.34em 0 .02em;
+    pointer-events:none;user-select:none}
+
+  .fig{overflow:hidden;background:#f0f0f0}
+  .fig img{transition:transform 1s var(--ease)}
+  .fig:hover img{transform:scale(1.03)}
+
+  /* ===== POSTER (стиль retro / Leineperin), моно ч/б ===== */
+  .poster{margin-bottom:clamp(40px,5vw,64px)}
+  .poster-top{display:flex;justify-content:center;margin-bottom:16px}
+  .barcode{display:flex;gap:2px;align-items:flex-end;height:34px}
+  .barcode i{display:block;width:2px;background:var(--ink)}
+  .meta-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;
+    padding-bottom:16px;border-bottom:1px solid var(--line)}
+  .meta-row.bottom{padding:16px 0 0;border-bottom:0;border-top:1px solid var(--line)}
+  .meta-row .m2{text-align:center}.meta-row .m3{text-align:right}
+  .meta-row b{display:block;font-weight:600;text-transform:uppercase;font-size:12px;letter-spacing:.02em;color:var(--ink);margin-bottom:4px}
+  .meta-row span{font-size:12px;text-transform:uppercase;letter-spacing:.02em;color:#8a8a8a}
+  .poster-h{font-family:var(--display);font-weight:900;text-transform:uppercase;font-size:clamp(46px,9vw,116px);
+    line-height:.84;letter-spacing:-.035em;color:var(--ink);margin:22px 0 0;max-width:13ch}
+  .poster-addr{margin-top:16px;font-weight:600;text-transform:uppercase;
+    font-size:clamp(14px,1.6vw,20px);line-height:1.14;letter-spacing:.01em;color:var(--ink)}
+  .poster-fig{position:relative;overflow:visible;margin-top:clamp(28px,4vw,44px)}
+  .poster-fig .imgwrap{position:relative;overflow:hidden}
+  .poster-fig img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;transition:transform 1.2s var(--ease)}
+  .poster:hover .poster-fig img{transform:scale(1.03)}
+  .poster-fig .scrim{position:absolute;inset:0;z-index:1;
+    background:linear-gradient(to top,rgba(0,0,0,.55),rgba(0,0,0,0) 42%)}
+  .poster-fig .scrim-top{position:absolute;inset:0;z-index:1;
+    background:linear-gradient(to bottom,rgba(0,0,0,.42),rgba(0,0,0,0) 28%)}
+  .poster-over{position:absolute;left:clamp(14px,2vw,22px);bottom:clamp(14px,2vw,20px);z-index:2;
+    max-width:34ch;color:#fff;font-size:13px;line-height:1.42;text-align:justify}
+  .poster-year{position:absolute;top:-.18em;right:6%;z-index:3;pointer-events:none;
+    font-family:var(--display);font-weight:900;text-transform:uppercase;font-size:clamp(62px,13vw,165px);
+    line-height:.8;letter-spacing:-.04em;color:#fff}
+  .poster-marks{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:18px;
+    font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--ink)}
+  .poster-marks svg{width:15px;height:15px;flex:none}
+
+  /* ===== Retro-герой: слово на стыке цветного блока и фото ===== */
+  .rh{--seam:clamp(120px,17vw,230px);position:relative;overflow:hidden}
+  .rh-band{height:var(--seam);background:var(--ink);color:#fff;padding:clamp(16px,2vw,24px) clamp(16px,2vw,22px) 0}
+  .rh-band .meta-row{border-bottom:0;padding-bottom:0}
+  .rh-band .meta-row b{color:#fff}
+  .rh-band .meta-row span{color:rgba(255,255,255,.55)}
+  .rh-photo{height:clamp(260px,40vw,470px);overflow:hidden;background:#e9e6e0}
+  .rh-photo img{width:100%;height:100%;object-fit:cover}
+  .rh-word{position:absolute;top:var(--seam);left:clamp(8px,1.4vw,18px);right:clamp(8px,1.4vw,18px);
+    transform:translateY(-50%);z-index:3;pointer-events:none;
+    font-family:var(--display);font-weight:900;text-transform:lowercase;
+    font-size:clamp(56px,13.2vw,178px);line-height:.78;letter-spacing:-.045em;color:#fff;white-space:nowrap}
+  .rh-sub{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:16px;
+    font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.02em;color:var(--ink)}
+
+  /* ===== Этапы — крупные номера (швейцарский контраст крупно/мелко) ===== */
+  .stages{list-style:none;border-top:1px solid var(--line)}
+  .stages li{display:grid;grid-template-columns:auto 1fr;gap:clamp(16px,3vw,44px);align-items:baseline;
+    padding:clamp(10px,1.5vw,18px) 0;border-bottom:1px solid var(--line)}
+  .stages .sn{font-family:var(--display);font-weight:800;font-size:clamp(32px,4.8vw,60px);line-height:.82;letter-spacing:-.04em;color:var(--ink)}
+  .stages .st{font-size:clamp(13px,1.3vw,16px);text-transform:uppercase;letter-spacing:.02em;color:var(--ink)}
+
+  /* ===== Строка крупных цифр ===== */
+  .stats{display:grid;grid-template-columns:1fr;border-top:1px solid var(--line)}
+  @media(min-width:600px){.stats{grid-template-columns:repeat(3,1fr)}}
+  .stat{padding:clamp(20px,3vw,32px) 0;border-bottom:1px solid var(--line)}
+  @media(min-width:600px){.stat{border-bottom:0;border-left:1px solid var(--line);padding:0 0 0 clamp(16px,2vw,28px)}
+    .stat:first-child{border-left:0;padding-left:0}}
+  .stat .v{font-family:var(--display);font-weight:900;font-size:clamp(40px,6vw,84px);line-height:.82;letter-spacing:-.04em;color:var(--ink)}
+  .stat .l{margin-top:10px;font-size:13px;text-transform:uppercase;letter-spacing:.02em;color:#8a8a8a;max-width:26ch}
+
+  /* ===== Сквозная плавающая «Рассчитать проект» ===== */
+  .float{position:fixed;right:clamp(14px,2vw,28px);bottom:clamp(14px,2vw,28px);z-index:80;
+    display:inline-flex;align-items:center;gap:9px;background:var(--ink);color:#fff;
+    text-transform:uppercase;font-weight:600;font-size:13px;letter-spacing:.02em;
+    padding:14px 22px;border-radius:100px;box-shadow:0 14px 32px -12px rgba(0,0,0,.55);
+    opacity:0;transform:translateY(16px);pointer-events:none;transition:opacity .4s var(--ease),transform .4s var(--ease),background .2s}
+  .float.show{opacity:1;transform:none;pointer-events:auto}
+  .float:hover{background:#000}
+  .float .d{width:7px;height:7px;border-radius:50%;background:#fff}
+
+  .list{list-style:none;columns:2;column-gap:36px;max-width:62ch}
+  .list li{font-size:14px;line-height:1.35;text-transform:uppercase;letter-spacing:.01em;
+    padding:6px 0;border-top:1px solid var(--line);break-inside:avoid;display:flex;gap:9px;color:var(--ink)}
+  .list li::before{content:"—";color:var(--blue);font-weight:600}
+  @media(max-width:560px){.list{columns:1}}
+
+  p.body{font-size:15px;line-height:1.42;color:var(--ink);max-width:62ch;margin-bottom:12px}
+  p.body:last-child{margin-bottom:0}
+
+  /* CTA box — полная синяя рамка, текст по центру */
+  .cta{display:block;border:2px solid var(--blue);text-align:center;padding:clamp(20px,2.4vw,30px) 16px;
+    color:var(--blue);font-weight:600;text-transform:uppercase;letter-spacing:.01em;
+    font-size:clamp(20px,2.3vw,27px);line-height:1.1;transition:background .2s,color .2s}
+  .cta:hover{background:var(--blue);color:#fff}
+
+  /* проекты — тайтл по центру поверх фото */
+  .cards{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  @media(max-width:560px){.cards{grid-template-columns:1fr}}
+  .card{position:relative;display:block;overflow:hidden;aspect-ratio:1/1;background:#eee}
+  .card img{height:100%;object-fit:cover;transition:transform 1s var(--ease)}
+  .card::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.6),rgba(0,0,0,0) 58%)}
+  .card::before{content:"";position:absolute;inset:8px;border:1.5px solid rgba(255,255,255,0);z-index:2;transition:border-color .3s;pointer-events:none}
+  .card:hover img{transform:scale(1.04)}
+  .card:hover::before{border-color:#fff}
+  .card .ct{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;
+    text-align:left;padding:16px;color:#fff;text-transform:uppercase}
+  .card .ct .area{font-family:var(--display);font-weight:900;font-size:clamp(30px,4vw,54px);line-height:.82;letter-spacing:-.04em}
+  .card .ct .nm{margin-top:9px;font-size:13px;font-weight:600;line-height:1.1}
+  .card .ct .mt{margin-top:3px;font-size:11px;font-weight:400;letter-spacing:.04em;opacity:.92}
+
+  /* честно */
+  .split{display:grid;grid-template-columns:1fr;gap:26px}
+  @media(min-width:640px){.split{grid-template-columns:1fr 1fr;gap:36px}}
+  .split h4{color:var(--blue);font-weight:600;text-transform:uppercase;font-size:13px;letter-spacing:.03em;margin-bottom:12px}
+  .split ul{list-style:none}
+  .split li{font-size:14px;line-height:1.3;text-transform:uppercase;padding:9px 0;border-top:1px solid var(--line);display:flex;gap:10px}
+  .split li:first-child{border-top:0}
+  .split .s{color:var(--blue);font-weight:600;flex:none;width:12px}
+  .split .b li{color:#666}.split .b .s{color:#aaa}
+
+  .foot{border-top:2px solid var(--blue);padding-top:14px;
+    display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;
+    color:var(--blue);font-weight:600;text-transform:uppercase;font-size:13px;letter-spacing:.02em}
+
+  /* ===== Инверсная секция-манифест ===== */
+  .manifesto{background:var(--ink);color:#fff;padding:clamp(40px,6vw,84px) clamp(26px,4vw,60px)}
+  .manifesto .lbl{font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;
+    color:rgba(255,255,255,.5);margin-bottom:clamp(22px,3.5vw,40px);
+    display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid rgba(255,255,255,.18);padding-bottom:14px}
+  .manifesto blockquote{font-family:var(--display);font-weight:800;text-transform:uppercase;
+    font-size:clamp(24px,3.6vw,50px);line-height:.95;letter-spacing:-.02em;max-width:20ch}
+  .manifesto blockquote b{color:#fff}
+
+  /* ===== Полоса прогресса скролла ===== */
+  .progress{position:fixed;top:0;left:0;height:2px;width:0;background:var(--ink);z-index:100}
+
+  /* линия под номером секции */
+  .kick{border-bottom:0;position:relative;padding-bottom:12px}
+  .kick::after{content:"";position:absolute;left:0;bottom:0;height:1px;width:100%;background:var(--line);transform-origin:left}
+
+  /* ===== Переходы между блоками — CSS-анимация на загрузке (без JS, видна всегда) ===== */
+  @keyframes rvUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+  @keyframes rvWipe{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+  @keyframes rvLine{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+  @media (prefers-reduced-motion:no-preference){
+    .right > .rv{animation:rvUp .9s var(--ease) both}
+    .right > .rv:nth-child(3){animation-delay:.09s}
+    .right > .rv:nth-child(4){animation-delay:.18s}
+    .right > .rv:nth-child(5){animation-delay:.27s}
+    .right > .rv:nth-child(6){animation-delay:.36s}
+    .right > .rv:nth-child(7){animation-delay:.45s}
+    .right > .rv:nth-child(8){animation-delay:.54s}
+    .right > .rv:nth-child(9){animation-delay:.63s}
+    .right > .rv:nth-child(10){animation-delay:.72s}
+    .right > .rv:nth-child(11){animation-delay:.81s}
+    .poster-fig .imgwrap img,.fig img,.card img{animation:rvWipe 1.1s var(--ease) .15s both}
+    .kick::after{animation:rvLine .9s var(--ease) .3s both}
+  }
+
+  /* cookie bar */
+  .cookie{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:90;width:min(92vw,720px);
+    background:#fff;border:1px solid var(--line);box-shadow:0 10px 30px -14px rgba(0,0,0,.3);
+    display:flex;align-items:center;gap:14px;padding:14px 16px;font-size:12px;line-height:1.4;color:#444}
+  .cookie b{font-weight:400}
+  .cookie button{flex:none;background:var(--blue);color:#fff;border:0;font-family:inherit;font-size:12px;font-weight:600;
+    text-transform:uppercase;padding:9px 16px;border-radius:4px;cursor:pointer}
+  .cookie.hide{display:none}
+
+  /* ===== MOBILE ===== */
+  @media(max-width:767px){
+    .shell{grid-template-columns:1fr;gap:18px;padding:14px}
+    .left{position:sticky;top:0;z-index:30;height:auto;display:block;
+      background:rgba(255,255,255,.96);backdrop-filter:blur(8px);padding:8px 0 10px;order:0}
+    .menu{display:flex;justify-content:space-between;gap:6px;margin:0}
+    .menu li{margin:0}
+    .menu a{font-size:clamp(10px,3vw,12px);letter-spacing:.01em}
+    .logo,.left-bottom{display:none}
+    /* постер-хедер сам работает героем на мобиле — дубль логотипа прячем */
+    .m-hero{display:none}
+    .m-hero .logo{display:block;font-size:clamp(64px,19vw,120px);margin-bottom:18px}
+    .m-hero .left-bottom{display:block;margin:0}
+    .list{columns:1}
+    .poster-h{font-size:clamp(40px,13vw,72px)}
+    .poster-year{font-size:clamp(44px,15vw,84px);right:4%}
+  }
+  @media(min-width:768px){.m-hero{display:none}}
+  @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}
+    .rv,.rv .card,.rv .stat,.rv .stages li,.rv .split li{opacity:1;transform:none}
+    img{clip-path:none!important}.kick::after{transform:scaleX(1)}}
+</style>
+</head>
+<body>
+<a class="skip" href="#top">К содержанию</a>
+<div class="progress" id="progress"></div>
+<div class="shell">
+
+  <!-- ===== LEFT FIXED ===== -->
+  <aside class="left">
+    <a href="#top" class="logo">ТЯП-ЛЯП</a>
+    <ul class="menu">
+      <li><a href="#objects">Объекты</a></li>
+      <li><a href="#services">Услуги</a></li>
+      <li><a href="#stages">Этапы</a></li>
+      <li><a href="#contact">Контакты</a></li>
+    </ul>
+    <div class="left-bottom">
+      <div class="slogan">Делаем дизайнерский ремонт квартир без большого бюджета</div>
+      <div class="geo">Москва — под ключ — от 6 недель</div>
+    </div>
+  </aside>
+
+  <!-- ===== RIGHT SCROLL ===== -->
+  <main class="right" id="top">
+
+    <!-- mobile hero (лого+слоган) -->
+    <div class="m-hero">
+      <a href="#top" class="logo">ТЯП-ЛЯП</a>
+      <div class="left-bottom">
+        <div class="slogan">Делаем дизайнерский ремонт квартир без большого бюджета</div>
+        <div class="geo">Москва — под ключ — от 6 недель</div>
+      </div>
+    </div>
+
+    <!-- RETRO-HERO: слово на стыке блока и фото -->
+    <header class="poster rv">
+      <div class="rh">
+        <div class="rh-band">
+          <div class="meta-row">
+            <div class="m1"><b>Проект</b><span>Дизайнерский ремонт</span></div>
+            <div class="m2"><b>Локация</b><span>Москва</span></div>
+            <div class="m3"><b>Формат</b><span>под ключ</span></div>
+          </div>
+        </div>
+        <div class="rh-photo">
+          <img src="https://images.unsplash.com/photo-1605774337664-7a846e9cdf17?auto=format&fit=crop&w=1800&q=80" alt="Интерьер" loading="eager">
+        </div>
+        <div class="rh-word">красиво</div>
+      </div>
+      <div class="rh-sub">
+        <span>≠ дорого — дизайнерский ремонт квартир</span>
+        <span>Москва · от 6 недель</span>
+      </div>
+      <div class="meta-row bottom">
+        <div class="m1"><b>Материалы</b><span>дерево · камень · бетон</span></div>
+        <div class="m2"><b>Дизайн</b><span>ТЯП-ЛЯП студия</span></div>
+        <div class="m3"><b>Дата</b><span>26.06.26</span></div>
+      </div>
+      <div class="poster-marks">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="1.4" y="1.4" width="21.2" height="21.2" stroke="currentColor" stroke-width="1.8"/><path d="M6 17 L12 7 L18 17" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+        <span>ТЯП-ЛЯП · быстро и стильно</span>
+      </div>
+    </header>
+
+    <!-- services -->
+    <section class="rv" id="services">
+      <div class="bignum">01</div>
+      <div class="kick"><span>Услуги</span><span>Что делаем</span></div>
+      <h2>Проектируем, ремонтируем и обставляем квартиры под ключ по дизайнерским проектам:</h2>
+      <ul class="list">
+        <li>дизайн-проект и визуализации</li>
+        <li>демонтаж и черновые работы</li>
+        <li>электрика и сценарии света</li>
+        <li>сантехника и инженерия</li>
+        <li>отделка стен, пола, потолка</li>
+        <li>кухни, шкафы, гардеробные</li>
+        <li>двери, порталы, ниши</li>
+        <li>санузлы под ключ</li>
+        <li>мебель и декор</li>
+        <li>финальный стайлинг и уборка</li>
+      </ul>
+    </section>
+
+    <!-- CTA -->
+    <a class="cta rv" href="https://t.me/" target="_blank" rel="noopener">Рассчитать ваш проект →</a>
+
+    <!-- image -->
+    <div class="fig rv"><img src="https://images.unsplash.com/photo-1583847268964-b28dc8f51f92?auto=format&fit=crop&w=1600&q=80" alt="Интерьер" style="aspect-ratio:3/2;object-fit:cover" loading="lazy"></div>
+
+    <!-- approach -->
+    <section class="rv">
+      <div class="bignum">02</div>
+      <div class="kick"><span>Подход</span><span>Система</span></div>
+      <h2>Работаем быстро и держим сроки</h2>
+      <p class="body">Понимая, что простой квартиры — это деньги, мы выстроили систему: проработанный план с вниманием к деталям исключает слепые зоны и переделки. Прозрачное взаимодействие в чате проекта с фото- и видеоотчётами снимает тревогу неопределённости.</p>
+      <p class="body">Красиво и уютно ≠ дорого. Достаточно правильного дизайна, грамотного света и хорошей сантехники. Грамотно выстроенный свет меняет восприятие пространства сильнее дорогих материалов.</p>
+    </section>
+
+    <!-- stats -->
+    <div class="stats rv">
+      <div class="stat"><div class="v">7</div><div class="l">недель — средний срок ремонта под ключ</div></div>
+      <div class="stat"><div class="v">−40%</div><div class="l">экономия бюджета без потери качества</div></div>
+      <div class="stat"><div class="v">24/7</div><div class="l">фото- и видеоотчёты в чате проекта</div></div>
+    </div>
+
+    <!-- projects -->
+    <section class="rv" id="objects">
+      <div class="bignum">03</div>
+      <div class="kick"><span>Объекты</span><span>Портфолио</span></div>
+      <h2>Объекты</h2>
+      <div class="cards">
+        <a class="card" href="https://t.me/" target="_blank" rel="noopener">
+          <img src="https://images.unsplash.com/photo-1532204182725-d0f67855ac87?auto=format&fit=crop&w=1000&q=80" alt="Студия 32 м² — интерьер">
+          <span class="ct"><span class="area">32 м²</span><span class="nm">Студия</span><span class="mt">от 540 000 ₽ · 6 недель</span></span></a>
+        <a class="card" href="https://t.me/" target="_blank" rel="noopener">
+          <img src="https://images.unsplash.com/photo-1612196808827-9ff25cb6137a?auto=format&fit=crop&w=1000&q=80" alt="Двушка 54 м² — интерьер">
+          <span class="ct"><span class="area">54 м²</span><span class="nm">Двушка</span><span class="mt">от 820 000 ₽ · 9 недель</span></span></a>
+        <a class="card" href="https://t.me/" target="_blank" rel="noopener">
+          <img src="https://images.unsplash.com/photo-1567016376408-0226e4d0c1ea?auto=format&fit=crop&w=1000&q=80" alt="Апартаменты 40 м² — интерьер">
+          <span class="ct"><span class="area">40 м²</span><span class="nm">Апартаменты</span><span class="mt">лофт · бетон</span></span></a>
+        <a class="card" href="https://t.me/" target="_blank" rel="noopener">
+          <img src="https://images.unsplash.com/photo-1609081144289-eacc3108cd03?auto=format&fit=crop&w=1000&q=80" alt="Интерьер квартиры">
+          <span class="ct"><span class="area">+</span><span class="nm">Твой объект</span><span class="mt">оценка бесплатно →</span></span></a>
+      </div>
+    </section>
+
+    <!-- honest -->
+    <section class="rv">
+      <div class="bignum">04</div>
+      <div class="kick"><span>Честно</span><span>Цена vs результат</span></div>
+      <h2>Что решает, а что нет</h2>
+      <div class="split">
+        <div class="a"><h4>Влияет на результат</h4><ul>
+          <li><span class="s">+</span>Продуманный дизайн-проект</li>
+          <li><span class="s">+</span>Сценарии освещения</li>
+          <li><span class="s">+</span>Хорошая сантехника и фурнитура</li>
+          <li><span class="s">+</span>Честные материалы — дерево, камень, бетон</li></ul></div>
+        <div class="b"><h4>Влияет только на цену</h4><ul>
+          <li><span class="s">—</span>Потолок ровный до миллиметра</li>
+          <li><span class="s">—</span>Премиум-бренд на скрытых узлах</li>
+          <li><span class="s">—</span>Лепнина, позолота, декор ради декора</li>
+          <li><span class="s">—</span>Переплата за «статусные» бирки</li></ul></div>
+      </div>
+    </section>
+
+    <!-- manifesto (инверсная секция) -->
+    <section class="manifesto rv">
+      <div class="lbl"><span>Принцип</span><span>ТЯП-ЛЯП</span></div>
+      <blockquote>Ровный до миллиметра потолок влияет только на&nbsp;цену. Красоту делают дизайн, свет и&nbsp;честные материалы.</blockquote>
+    </section>
+
+    <!-- stages -->
+    <section class="rv" id="stages">
+      <div class="bignum">05</div>
+      <div class="kick"><span>Этапы</span><span>Процесс</span></div>
+      <h2>Этапы</h2>
+      <ol class="stages">
+        <li><span class="sn">01</span><span class="st">осмотр и бесплатная оценка</span></li>
+        <li><span class="sn">02</span><span class="st">дизайн-проект и смета</span></li>
+        <li><span class="sn">03</span><span class="st">закупка материалов</span></li>
+        <li><span class="sn">04</span><span class="st">черновые работы</span></li>
+        <li><span class="sn">05</span><span class="st">инженерия, электрика, свет</span></li>
+        <li><span class="sn">06</span><span class="st">чистовая отделка</span></li>
+        <li><span class="sn">07</span><span class="st">мебель и стайлинг</span></li>
+        <li><span class="sn">08</span><span class="st">сдача и фотосъёмка</span></li>
+      </ol>
+    </section>
+
+    <!-- CTA repeat -->
+    <a class="cta rv" href="https://t.me/" target="_blank" rel="noopener">Рассчитать ваш проект →</a>
+
+    <footer class="foot" id="contact">
+      <span>ТЯП-ЛЯП 2©26</span>
+      <span><a href="https://t.me/" target="_blank" rel="noopener">Telegram</a> · <a href="mailto:hello@tyap-lyap.ru">hello@tyap-lyap.ru</a></span>
+    </footer>
+
+  </main>
+</div>
+
+<a href="https://t.me/" target="_blank" rel="noopener" class="float" id="float"><span class="d"></span>Рассчитать проект</a>
+
+<div class="cookie" id="cookie">
+  <b>Сайт использует cookie и Яндекс Метрику для аналитики и улучшения работы сайта.</b>
+  <button id="ckok">Понятно</button>
+</div>
+
+<script>
+  document.getElementById('ckok').onclick=()=>document.getElementById('cookie').classList.add('hide');
+  const fl=document.getElementById('float'),pr=document.getElementById('progress');
+  addEventListener('scroll',()=>{
+    const y=window.scrollY;
+    fl.classList.toggle('show',y>320);
+    const h=document.documentElement.scrollHeight-innerHeight;
+    pr.style.width=(h>0?(y/h*100):0)+'%';
+  },{passive:true});
+  // если фото не загрузилось — прячем битую иконку, оставляем нейтральный фон
+  document.querySelectorAll('img').forEach(img=>{img.decoding='async';
+    img.addEventListener('error',()=>{img.style.visibility='hidden'});});
+</script>
+</body>
+</html>
